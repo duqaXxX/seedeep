@@ -62,7 +62,7 @@ libc = "0.2"
 [target.'cfg(windows)'.dependencies]
 # Pinned to the version already in the locked graph (tauri's), so asking for it here adds a name and
 # not a second copy of the bindings.
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_System_Threading"] }
 
 [profile.release]
 # The tray is a download-and-run artifact (CLAUDE.md's distribution invariant), so size is a
