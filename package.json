@@ -29,13 +29,13 @@
     "doc-shots:check": "bun run apps/server/scripts/doc-shots-check.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14",
-    "@tauri-apps/api": "^2.11.1",
-    "@tauri-apps/cli": "^2.11.5",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^26.6.2",
-    "playwright-core": "^1.63.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "@biomejs/biome": "2.6.11",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
