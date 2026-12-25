@@ -236,7 +236,7 @@ jobs:
           # only one built.
           targets: ${{ matrix.targets }}
 
-      - uses: Swatinem/rust-cache@f0d9c3887740aee45f6153b24b3a6b815192ec16 # v2
+      - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
           workspaces: apps/tray/src-tauri
 
@@ -246,7 +246,7 @@ jobs:
       # deliberately never set: the assets have to be renamed before they are uploaded, so the upload
       # is the step below. `uploadWorkflowArtifacts` is off for the same reason - it would attach the
       # bundler's own names to the run.
-      - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Undoes tauri-action's own default of `true`, which would make the bundler run the
@@ -296,7 +296,7 @@ jobs:
       # anything - which is what a manual run is for. Named per runner: artifact names are unique
       # within a run, and every matrix leg reaches this step - the two Windows ones included, which
       # is why the runner and not the OS is what names them.
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tray-${{ matrix.runner }}
           path: dist/*
@@ -356,7 +356,7 @@ jobs:
       # ship whatever bundle happened to be in the checkout.
       - run: bun run build:server:all
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: server-binaries
           path: dist/*
@@ -450,7 +450,7 @@ jobs:
         run: gh release download "$TAG" --repo "$REPO" --pattern "seedeep-server_${VERSION}_${ASSET}" --dir bin
 
       - if: github.ref_type != 'tag'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: server-binaries
           path: bin
@@ -587,7 +587,7 @@ jobs:
         run: gh release download "$TAG" --repo "$REPO" --pattern "seedeep-server_${VERSION}_windows-x64.exe" --dir bin
 
       - if: github.ref_type != 'tag'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: server-binaries
           path: bin
@@ -683,14 +683,14 @@ jobs:
 
       # The executables the `server` job compiled, not a second build of the same tag: what gets
       # published has to be the file that was uploaded to the release, byte for byte.
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: server-binaries
           path: dist
 
       - run: bun run build:npm
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
